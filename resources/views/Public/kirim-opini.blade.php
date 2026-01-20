@@ -91,8 +91,8 @@
                                 </div>
                                 <div class="col-md-6 mb-4">
                                     <label class="form-label">Profesi</label>
-                                    <input type="text" class="form-control" value="{{ auth()->user()->nickname ?? '-' }}" disabled>
-                                    <input type="hidden" name="penulis_profesi" value="{{ auth()->user()->nickname }}">
+                                    <input type="text" class="form-control" value="{{ auth()->user()->profesi ?? '-' }}" disabled>
+                                    <input type="hidden" name="penulis_profesi" value="{{ auth()->user()->profesi }}">
                                 </div>
                             </div>
                             @if(auth()->user()->photo)

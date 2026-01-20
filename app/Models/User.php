@@ -19,6 +19,7 @@ class User extends Authenticatable
         'password',
         'photo',
         'remember_token',
+        'profile_token',
     ];
 
     protected $casts = [
@@ -27,5 +28,32 @@ class User extends Authenticatable
     ];
 
     // Add any additional methods or properties here
+
+    /**
+     * Generate unique profile token untuk akses edit profil tanpa login
+     */
+    public function generateProfileToken()
+    {
+        do {
+            $token = bin2hex(random_bytes(32));
+        } while (self::where('profile_token', $token)->exists());
+
+        $this->profile_token = $token;
+        $this->save();
+
+        return $token;
+    }
+
+    /**
+     * Mendapatkan URL untuk edit profil menggunakan token
+     */
+    public function getProfileEditUrl()
+    {
+        if (!$this->profile_token) {
+            $this->generateProfileToken();
+        }
+
+        return route('guest.profile.edit', ['token' => $this->profile_token]);
+    }
 
 } // Ensure this closing brace is present

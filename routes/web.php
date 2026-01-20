@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\UserPanelController;
+use App\Http\Controllers\GuestProfileController;
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -64,3 +65,8 @@ Route::get('/user/panel', [UserPanelController::class, 'userPanel'])->name('user
 Route::get('/user/profile', [UserPanelController::class, 'editProfile'])->name('user.profile.edit')->middleware('auth');
 Route::put('/user/profile', [UserPanelController::class, 'updateProfile'])->name('user.profile.update')->middleware('auth');
 Route::get('/guest/panel', [UserPanelController::class, 'guestPanel'])->name('guest.panel')->middleware('guest');
+
+
+// Route untuk edit profil tanpa login
+Route::get('/profile/edit/{token}', [GuestProfileController::class, 'edit'])->name('guest.profile.edit');
+Route::put('/profile/update/{token}', [GuestProfileController::class, 'update'])->name('guest.profile.update');

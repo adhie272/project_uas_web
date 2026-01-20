@@ -9,11 +9,10 @@ use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
-    public function edit()
-    {
-        $user = auth()->user();
-        return view('admin.profile', compact('user'));
-    }
+   public function edit()
+{
+    return view('profile.edit');
+}
 
     public function update(Request $request)
     {
